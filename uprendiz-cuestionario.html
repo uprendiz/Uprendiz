@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario de hábitos de estudio | Uprendiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #7F77DD;
+    --purple-dark: #534AB7;
+    --purple-light: #EEEDFE;
+    --purple-text: #3C3489;
+    --text: #1a1a1a;
+    --text-muted: #6b7280;
+    --bg: #f7f6ff;
+    --card: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --border-hover: rgba(0,0,0,0.2);
+    --radius: 14px;
+    --radius-sm: 9px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* Brand */
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 0 1.5rem;
+    gap: 6px;
+  }
+  .brand-logo {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: var(--purple);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 700; color: #fff;
+    box-shadow: 0 4px 20px rgba(127,119,221,0.35);
+  }
+  .brand-name {
+    font-size: 24px; font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* Progress */
+  .progress-wrap { margin: 1rem 0 0.4rem; }
+  .progress-track {
+    height: 5px;
+    background: rgba(127,119,221,0.18);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--purple);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: 5px;
+  }
+
+  /* Section badge */
+  .section-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 13px;
+    border-radius: 99px;
+    font-size: 12px; font-weight: 500;
+    margin-bottom: 0.7rem;
+  }
+  .b-org { background: #EEEDFE; color: var(--purple-text); }
+  .b-tec { background: #E1F5EE; color: #085041; }
+  .b-emo { background: #fff0eb; color: #7a3320; }
+  .b-ctx { background: #f1f0e8; color: #3a3830; }
+
+  /* Card */
+  .q-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.25rem 1rem;
+    box-shadow: 0 2px 16px rgba(127,119,221,0.08);
+  }
+  .q-text {
+    font-size: 16px; font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  /* Options */
+  .options { display: flex; flex-direction: column; gap: 9px; }
+  .opt {
+    width: 100%;
+    background: #fafafa;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 14px; font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    line-height: 1.4;
+  }
+  .opt:hover { background: #f3f2ff; border-color: var(--purple); }
+  .opt.sel {
+    background: var(--purple-light);
+    border: 1.5px solid var(--purple);
+    color: var(--purple-text);
+    font-weight: 500;
+  }
+
+  /* Nav */
+  .nav { display: flex; gap: 10px; margin-top: 1rem; }
+  .btn-back {
+    flex: 1; padding: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 14px; font-family: 'DM Sans', sans-serif;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-back:hover { background: #f3f2ff; }
+  .btn-next {
+    flex: 2; padding: 12px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--purple);
+    color: #fff;
+    font-size: 15px; font-weight: 600; font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-next:hover { background: var(--purple-dark); }
+  .btn-next:active { transform: scale(0.98); }
+  .btn-next:disabled {
+    background: #e0dff5;
+    color: #a9a5d6;
+    cursor: not-allowed;
+  }
+
+  /* Result */
+  .result { display: none; flex-direction: column; align-items: center; gap: 1.1rem; padding: 1rem 0 2rem; text-align: center; }
+  .result-icon {
+    width: 68px; height: 68px; border-radius: 50%;
+    background: var(--purple-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px;
+  }
+  .result-title { font-size: 21px; font-weight: 600; color: var(--text); }
+  .result-sub { font-size: 14px; color: var(--text-muted); line-height: 1.6; max-width: 320px; }
+
+  .result-card {
+    width: 100%;
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    box-shadow: 0 2px 16px rgba(127,119,221,0.08);
+  }
+  .area-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 0;
+    border-bottom: 0.5px solid rgba(0,0,0,0.06);
+    text-align: left;
+  }
+  .area-row:last-child { border-bottom: none; }
+  .area-icon { font-size: 20px; width: 26px; text-align: center; flex-shrink: 0; }
+  .area-label { flex: 1; font-size: 14px; color: var(--text); }
+  .area-pill {
+    font-size: 12px; font-weight: 500; padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .pill-high { background: #fde8e8; color: #a32d2d; }
+  .pill-mid  { background: #fef3da; color: #854f0b; }
+  .pill-low  { background: #eaf3de; color: #3b6d11; }
+
+  .btn-wa {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%;
+    background: #25D366; color: #fff;
+    border: none; border-radius: var(--radius-sm);
+    padding: 15px;
+    font-size: 16px; font-weight: 600; font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-wa:hover { background: #1ebe58; }
+  .btn-wa:active { transform: scale(0.98); }
+
+  .wa-icon { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+  .disclaimer { font-size: 12px; color: var(--text-muted); }
+
+  /* Intro screen */
+  .intro { display: flex; flex-direction: column; gap: 1rem; }
+  .intro-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: 0 2px 16px rgba(127,119,221,0.08);
+  }
+  .intro-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+  .intro-card ul { padding-left: 1.2rem; margin-top: 0.5rem; }
+  .intro-card ul li { font-size: 14px; color: var(--text-muted); line-height: 1.8; }
+  .btn-start {
+    width: 100%; padding: 14px;
+    border: none; border-radius: var(--radius-sm);
+    background: var(--purple); color: #fff;
+    font-size: 16px; font-weight: 600; font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(127,119,221,0.3);
+    transition: background 0.15s;
+  }
+  .btn-start:hover { background: var(--purple-dark); }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <!-- BRAND -->
+  <div class="brand">
+    <div class="brand-logo">U</div>
+    <span class="brand-name">Uprendiz</span>
+    <span class="brand-sub">Cuestionario de hábitos de estudio<br>⏱ Solo 5 minutos</span>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro" id="intro-screen">
+    <div class="intro-card">
+      <p>Este cuestionario te ayuda a identificar qué área de tu manera de estudiar puede estar limitando tu rendimiento.</p>
+      <ul>
+        <li>📅 Organización y planificación</li>
+        <li>📚 Técnicas de estudio</li>
+        <li>💛 Bienestar emocional</li>
+        <li>📋 Tu situación actual</li>
+      </ul>
+      <p style="margin-top:0.75rem;">Al finalizar, con un clic enviás tus resultados a Vicky por WhatsApp para que te recomiende la asesoría que más te conviene.</p>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">Empezar el cuestionario →</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz-screen" style="display:none">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="pbar" style="width:8%"></div></div>
+      <div class="progress-label"><span id="pnum">1</span> de 12</div>
+    </div>
+    <div id="q-badge"></div>
+    <div class="q-card">
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="q-opts"></div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" id="btn-back" onclick="goBack()">← Atrás</button>
+      <button class="btn-next" id="btn-next" onclick="goNext()" disabled>Continuar →</button>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="result" id="result-screen">
+    <div class="result-icon">🎯</div>
+    <div class="result-title">¡Ya tenés tus resultados!</div>
+    <div class="result-sub" id="result-sub"></div>
+    <div class="result-card" id="result-areas"></div>
+    <a class="btn-wa" id="wa-link" href="#" target="_blank">
+      <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviarle mis resultados a Vicky
+    </a>
+    <span class="disclaimer">Se abre WhatsApp con tu mensaje listo para enviar.</span>
+  </div>
+
+</div>
+
+<script>
+const qs = [
+  {id:"q1",sec:"org",text:"¿Cuándo solés empezar a estudiar para un examen?",
+   opts:[{t:"Semanas antes, con un plan claro",v:0},{t:"Pocos días antes",v:1},{t:"La noche anterior",v:2},{t:"Cuando ya es urgente / no suelo llegar",v:3}]},
+  {id:"q2",sec:"org",text:"¿Usás alguna herramienta para organizar fechas de exámenes y entregas?",
+   opts:[{t:"Sí, uso agenda o calendario y la respeto",v:0},{t:"Tengo algo pero no lo uso bien",v:1},{t:"No tengo ninguna",v:2},{t:"Siempre me olvido de fechas importantes",v:3}]},
+  {id:"q3",sec:"org",text:"¿Cómo describirías tu rutina de estudio?",
+   opts:[{t:"Estudio todos los días a una hora fija",v:0},{t:"Estudio seguido pero sin horario fijo",v:1},{t:"Solo estudio cuando tengo que entregar algo",v:2},{t:"No logro mantener ninguna rutina",v:3}]},
+  {id:"q4",sec:"tec",text:"¿Qué hacés normalmente cuando estudiás?",
+   opts:[{t:"Uso mapas mentales, esquemas y me hago preguntas",v:0},{t:"Leo, subrayo y tomo algunos apuntes",v:1},{t:"Básicamente releo el material varias veces",v:2},{t:"No sé bien cómo estudiar, improviso",v:3}]},
+  {id:"q5",sec:"tec",text:"Cuando terminás de leer un tema, ¿qué pasa?",
+   opts:[{t:"Puedo explicarlo con mis propias palabras",v:0},{t:"Entiendo algo pero no todo me queda",v:1},{t:"Siento que no retuve nada",v:2},{t:"Se me olvida casi de inmediato",v:3}]},
+  {id:"q6",sec:"tec",text:"¿Podés hacer mapas mentales, esquemas o resúmenes que realmente te sirvan?",
+   opts:[{t:"Sí, son mi principal herramienta",v:0},{t:"Los hago pero no me ayudan mucho",v:1},{t:"Los intento pero no sé cómo hacerlos bien",v:2},{t:"No, nunca aprendí a usarlos",v:3}]},
+  {id:"q7",sec:"emo",text:"Cuando pensás en estudiar o en rendir, ¿qué sentís generalmente?",
+   opts:[{t:"Motivación o tranquilidad",v:0},{t:"Algo de presión, pero lo manejo",v:1},{t:"Ansiedad o agobio frecuente",v:2},{t:"Bloqueo, miedo o desconexión total",v:3}]},
+  {id:"q8",sec:"emo",text:"Cuando algo no te sale bien en el estudio, ¿cómo te hablás a vos mismo/a?",
+   opts:[{t:"Con compasión, busco cómo mejorar",v:0},{t:"Me frustro pero lo supero",v:1},{t:"Me critico mucho y me desmotiva",v:2},{t:"Siento que no sirvo para esto",v:3}]},
+  {id:"q9",sec:"emo",text:"¿Sentís conexión con lo que estás estudiando?",
+   opts:[{t:"Sí, me gusta la carrera o materia",v:0},{t:"Algunas materias me gustan, otras no",v:1},{t:"Perdí la motivación hace un tiempo",v:2},{t:"Siento que estoy en el lugar equivocado",v:3}]},
+  {id:"q10",sec:"ctx",text:"¿Desde cuándo venís con estas dificultades?",
+   opts:[{t:"Hace pocas semanas, recién empezando",v:0},{t:"Hace algunos meses",v:1},{t:"Hace un año o más",v:2},{t:"Desde siempre, en toda mi vida escolar",v:3}]},
+  {id:"q11",sec:"ctx",text:"¿Qué tan urgente sentís que es resolver esto?",
+   opts:[{t:"No es urgente, quiero prevenirlo",v:0},{t:"Moderado, noto que afecta mi rendimiento",v:1},{t:"Bastante urgente, tengo exámenes próximos",v:2},{t:"Muy urgente, ya estoy en riesgo de perder materias",v:3}]},
+  {id:"q12",sec:"ctx",text:"¿Qué cambio te daría más alivio o satisfacción?",
+   opts:[{t:"Organizarme mejor y tener más tiempo libre",v:0},{t:"Entender y retener lo que estudio",v:1},{t:"Sentirme más tranquilo/a y seguro/a",v:2},{t:"Reconectar con mi carrera y mi propósito",v:3}]},
+];
+
+const BADGE = {
+  org: {cls:"b-org", label:"📅 Organización y planificación"},
+  tec: {cls:"b-tec", label:"📚 Técnicas de estudio"},
+  emo: {cls:"b-emo", label:"💛 Bienestar emocional"},
+  ctx: {cls:"b-ctx", label:"📋 Tu situación actual"},
+};
+
+let cur = 0, ans = {};
+
+function startQuiz() {
+  document.getElementById('intro-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  render();
+}
+
+function render() {
+  const q = qs[cur];
+  document.getElementById('pbar').style.width = Math.round(((cur+1)/qs.length)*100)+'%';
+  document.getElementById('pnum').textContent = cur+1;
+
+  const b = BADGE[q.sec];
+  document.getElementById('q-badge').innerHTML = `<span class="section-badge ${b.cls}">${b.label}</span>`;
+  document.getElementById('q-text').textContent = q.text;
+
+  const container = document.getElementById('q-opts');
+  container.innerHTML = '';
+  q.opts.forEach((o,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt' + (ans[q.id]===i?' sel':'');
+    btn.textContent = o.t;
+    btn.onclick = () => select(i);
+    container.appendChild(btn);
+  });
+
+  const next = document.getElementById('btn-next');
+  next.disabled = ans[q.id] === undefined;
+  next.textContent = cur === qs.length-1 ? 'Ver mis resultados ✓' : 'Continuar →';
+  document.getElementById('btn-back').style.visibility = cur===0?'hidden':'visible';
+}
+
+function select(i) {
+  ans[qs[cur].id] = i;
+  document.querySelectorAll('.opt').forEach((b,idx) => b.classList.toggle('sel', idx===i));
+  document.getElementById('btn-next').disabled = false;
+}
+
+function goBack() { if(cur>0){ cur--; render(); } }
+
+function goNext() {
+  if(ans[qs[cur].id] === undefined) return;
+  if(cur < qs.length-1) { cur++; render(); }
+  else showResult();
+}
+
+function showResult() {
+  const scores = {org:0,tec:0,emo:0,ctx:0};
+  const counts = {org:0,tec:0,emo:0,ctx:0};
+  qs.forEach(q => {
+    if(ans[q.id] !== undefined) {
+      scores[q.sec] += q.opts[ans[q.id]].v;
+      counts[q.sec]++;
+    }
+  });
+  const pct = s => counts[s]>0 ? Math.round((scores[s]/(counts[s]*3))*100) : 0;
+
+  const areas = [
+    {key:'org', label:'Organización y planificación', icon:'📅'},
+    {key:'tec', label:'Técnicas de estudio', icon:'📚'},
+    {key:'emo', label:'Bienestar emocional', icon:'💛'},
+    {key:'ctx', label:'Situación actual', icon:'📋'},
+  ];
+
+  const areasHtml = areas.map(a => {
+    const p = pct(a.key);
+    const [cls, label] = p>=70 ? ['pill-high','Requiere atención'] : p>=40 ? ['pill-mid','Atención moderada'] : ['pill-low','Buen nivel'];
+    return `<div class="area-row">
+      <span class="area-icon">${a.icon}</span>
+      <span class="area-label">${a.label}</span>
+      <span class="area-pill ${cls}">${label}</span>
+    </div>`;
+  }).join('');
+
+  document.getElementById('result-areas').innerHTML = areasHtml;
+
+  const topArea = [...areas].sort((a,b)=>pct(b.key)-pct(a.key))[0];
+  document.getElementById('result-sub').textContent =
+    `El área que más atención necesita es ${topArea.label.toLowerCase()}. Enviá tus resultados a Vicky y ella te va a orientar.`;
+
+  const urgOpt = qs.find(q=>q.id==='q11').opts[ans['q11']]?.t || '';
+  const cambioOpt = qs.find(q=>q.id==='q12').opts[ans['q12']]?.t || '';
+
+  const msg = `Hola Vicky, estos son los resultados de mi cuestionario de hábitos de estudio, ¿qué asesoría me recomendás?\n\n` +
+    `📊 *Mis resultados:*\n` +
+    areas.map(a=>`• ${a.icon} ${a.label}: ${pct(a.key)}%`).join('\n') +
+    `\n\n⏰ Urgencia: ${urgOpt}\n🎯 Lo que más quiero cambiar: ${cambioOpt}`;
+
+  document.getElementById('wa-link').href = `https://wa.me/542326433936?text=${encodeURIComponent(msg)}`;
+
+  document.getElementById('quiz-screen').style.display = 'none';
+  const rs = document.getElementById('result-screen');
+  rs.style.display = 'flex';
+}
+</script>
+</body>
+</html>
